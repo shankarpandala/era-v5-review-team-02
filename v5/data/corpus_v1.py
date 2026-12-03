@@ -8,9 +8,9 @@ GROUPS: one loader group per pack (repeat caps are per source): "indic:<pack>" f
 EVERY batch, within 1 row), "<lane>:<pack>" for every other lane.
 WEIGHTS (build_weights), decided rules (the lead 30 Nov):
   * Indic = 8% of every batch (the lead G2, 16 Nov);
-  * per language: Data B's indic_share_v2.csv (#1038: pinned at PR head 3a1749eb, copy in v5/data/indic_share_v2@3a1749eb.csv),
-    column share_of_batch_pct_unrounded (10 languages, sum 8.00; the four translated sangraha-s packs inside their language; 0.3-point floor for ml and or). v2 is interim
-    (built on sample-v0 shards); the file is an INPUT, replaced when Data B reruns it on corpus-v1;
+  * per language: Data B's indic_share_v2.csv, final on the corpus-v1 train shards (#1094, merged 30 Nov as 3d506002; copy in v5/data/indic_share_v2@3d506002.csv),
+    column share_of_batch_pct_unrounded (10 languages, sum 8.00; the four translated sangraha-s packs inside their language; 0.3-point floor for every language, the
+    other 5.0 points by train tokens). It replaces the interim file of #1038 (3a1749eb, built on sample-v0 shards, kept for comparison); the file is an INPUT;
   * inside a language: every corpus-v1 pack of that language (translated included) in proportion to its train tokens;
   * the other 92%: lane_weights from the lead when Data A D6 (#1046) lands; until then lane_weights=None = natural train-token proportions (PLACEHOLDER, STAGES.md).
 Integer weights over the loader's W = 10,000 by largest remainder, Indic and the rest apart, so Indic is exactly 8% and they sum exactly to 1."""
@@ -91,7 +91,7 @@ def _to_int_weights(w: Dict[str, float], units: int = W) -> Dict[str, float]:
     return {k: v / W for k, v in base.items()}
 
 
-INDIC_SPLIT_V2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "indic_share_v2@3a1749eb.csv")
+INDIC_SPLIT_V2 = os.path.join(os.path.dirname(os.path.abspath(__file__)), "indic_share_v2@3d506002.csv")
 
 
 def read_indic_split(path: str = INDIC_SPLIT_V2) -> Dict[str, float]:
@@ -151,7 +151,7 @@ def build_weights(manifests: List[dict], indic_share: float = 0.08, floor: float
     if abs(ind_sum - indic_share) > 0.5 / W: raise ValueError(f"Indic share after rounding {ind_sum} != {indic_share}")
     return {"weights": wi, "lang_share": lang_share, "lane_share": lane_share, "train_tokens": tok,
             "assumptions": ([] if lane_weights else ["PLACEHOLDER: non-Indic lane weights = natural train-token proportions of the other 92% (until the lead sends D6 lane_weights)"])
-                           + ([f"Indic per-language split from {os.path.basename(indic_split)} (Data B v2, #1038 pinned at 3a1749eb; interim, sample-v0); packs by train tokens inside a language"]
+                           + ([f"Indic per-language split from {os.path.basename(indic_split)} (Data B v2; @3d506002 = #1094 final on corpus-v1, @3a1749eb = #1038 interim on sample-v0); packs by train tokens inside a language"]
                               if indic_split else [f"own Indic rule (floor + native proportion, translated capped at {translated_cap:.0%}): comparison only"])}
 
 

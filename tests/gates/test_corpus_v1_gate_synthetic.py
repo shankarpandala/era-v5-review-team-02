@@ -6,7 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from test_corpus_v1_edges import EOS, REPO, write_shard
 
 GATE = os.path.join(REPO, "tests", "gates", "test_corpus_v1.py")
-LANGS = ["hi", "bn", "te", "kn", "ta", "mr", "gu", "sa", "ml", "or"]          # the languages of v5/data/indic_share_v2@3a1749eb.csv
+LANGS = ["hi", "bn", "te", "kn", "ta", "mr", "gu", "sa", "ml", "or"]          # the languages of the default split CSV (corpus_v1.INDIC_SPLIT_V2)
 
 
 def docs_of(rng, n_tokens, max_len=3000):

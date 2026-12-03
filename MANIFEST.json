@@ -1,0 +1,76 @@
+{
+ "team": "team02-data-b",
+ "files": [
+  {
+   "file": "v5/data/corpus_v1.py",
+   "lines": 152,
+   "sha256": "27dd8b33edfc6243c878468eea47b227f3c0f055cec0a4265531073e8120266a",
+   "rewritten": true,
+   "kind": "module"
+  },
+  {
+   "file": "v5/data/indic_share_v2@3a1749eb.csv",
+   "lines": 12,
+   "sha256": "a4d6a0eedddd8482b8fb7666d4e502de1b9ab7c7496b3185b9e88ea9287c7365",
+   "rewritten": false,
+   "kind": "module"
+  },
+  {
+   "file": "v5/data/loader.py",
+   "lines": 452,
+   "sha256": "e0a06cdf1d851d7f1799d74765d5ad5ca1c3e7469ecb858aa1562b627177df6e",
+   "rewritten": true,
+   "kind": "helper"
+  },
+  {
+   "file": "v5/eval/metric_v1.py",
+   "lines": 52,
+   "sha256": "f8d009ce7f18b4c1e64f367b6616aecbf3da97eb783fc97fb3b454eac9ff38d3",
+   "rewritten": true,
+   "kind": "helper"
+  },
+  {
+   "file": "v5/__init__.py",
+   "lines": 1,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rewritten": false,
+   "kind": "helper"
+  },
+  {
+   "file": "v5/data/__init__.py",
+   "lines": 1,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rewritten": false,
+   "kind": "helper"
+  },
+  {
+   "file": "v5/eval/__init__.py",
+   "lines": 1,
+   "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "rewritten": false,
+   "kind": "helper"
+  },
+  {
+   "file": "tests/gates/test_corpus_v1.py",
+   "lines": 86,
+   "sha256": "3d2163f92cd1e3fdbb7b5f81c6b14271786f666a87f8c878b83ccc2885abd0bd",
+   "rewritten": true,
+   "kind": "test"
+  },
+  {
+   "file": "tests/gates/test_metric_windows.py",
+   "lines": 29,
+   "sha256": "4181fbb25639291bdc9a1da15da42756b3393ae8bfda2d67e15bf29a13c007ac",
+   "rewritten": false,
+   "kind": "test"
+  },
+  {
+   "file": "README.md",
+   "lines": 42,
+   "sha256": "1316ed83032c1caa5d26b89887b45233caae662592c234b1afae5e0bbb9e2c86",
+   "rewritten": false,
+   "kind": "readme"
+  }
+ ],
+ "missing": []
+}
